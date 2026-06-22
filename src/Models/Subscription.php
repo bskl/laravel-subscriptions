@@ -138,6 +138,11 @@ class Subscription extends Model
         return $this->trial_ends_at && Carbon::now()->lt($this->trial_ends_at);
     }
 
+    public function hasExpiredTrial(): bool
+    {
+        return $this->trial_ends_at && $this->trial_ends_at->isPast();
+    }
+
     public function canceled(): bool
     {
         return $this->canceled_at && Carbon::now()->gte($this->canceled_at);
